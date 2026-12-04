@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /discover
+Disallow: /roadmap
+Disallow: /learn
+Disallow: /build
+Disallow: /opportunities
+Disallow: /identity
+Disallow: /jobs
+Disallow: /agent
+Disallow: /assessment
+Disallow: /interview
+Disallow: /profile
+Disallow: /settings
+Disallow: /impact
+Disallow: /onboarding
+
+Sitemap: https://careeros.example.com/sitemap.xml
