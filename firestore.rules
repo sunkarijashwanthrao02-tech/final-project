@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// CareerOS: every user can only read and write their own career document.
+// The document id must equal the authenticated uid. Unauthenticated access is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isCareerState() {
+      return request.resource.data.keys().hasAll(['version', 'profile', 'skills', 'updatedAt'])
+        && request.resource.data.version is int
+        && request.resource.data.updatedAt is int;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isCareerState();
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

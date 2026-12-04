@@ -1,0 +1,35 @@
+# Dependencies
+node_modules
+
+# Builds
+dist
+dist/server
+*.tsbuildinfo
+
+# Tests
+coverage
+playwright-report
+test-results
+blob-report
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Editor / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Screenshots (generated locally, not committed)
+docs/screenshots/
+
+# Manus runtime
+.manus-*
